@@ -4,6 +4,20 @@ Bu dosya [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/) ve [Semantic V
 
 ---
 
+## [1.6.2+13] - 2026-12-31
+
+### Düzeltilenler (Fixed)
+- **Görünmeyen Dokunma Efekti (`ScanResultScreen`, `SettingsScreen`, `ProjectsScreen`):** Arka planı boyalı kutulardaki `ListTile` satırları saydam `Material` ile sarıldı. Flutter `3.50` ile başarısız olan 3 widget testi yeniden geçiyor (`24/24`).
+
+### Değiştirilenler (Changed)
+- **Android Derleme Araçları:** Gradle `8.3` → `9.5.0`, Android Gradle Plugin `8.1.0` → `9.3.1`, Kotlin `2.1.20` → `2.4.20`, Java hedefi `1.8` → `17`, `compileSdk` `35` → `36`. Derleme için artık Flutter `3.50` ve en az JDK `17` gerekir.
+- **Bağımlılık Kilidi & Analiz Ayarı:** `pubspec.lock` Flutter `3.50.3` ile yenilendi; `analysis_options.yaml` platform ve `build/` klasörlerini analiz dışı bırakır.
+
+### Bilinen Sorunlar (Known Issues)
+- Bu APK, `v1.6.1+12` ile farklı bir debug anahtarıyla imzalıdır ve onun üzerine güncelleme olarak kurulamaz.
+
+---
+
 ## [1.6.1+12] - 2026-12-17
 
 ### Düzeltilenler (Fixed)

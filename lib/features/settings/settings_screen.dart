@@ -393,9 +393,12 @@ class SettingsScreen extends StatelessWidget {
         borderRadius: BorderRadius.circular(EgYaricap.orta),
         border: Border.all(color: eg.border, width: 1),
       ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: children,
+      child: Material(
+        type: MaterialType.transparency,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: children,
+        ),
       ),
     );
   }

@@ -146,246 +146,249 @@ class ProjectsScreen extends StatelessWidget {
         borderRadius: BorderRadius.circular(EgYaricap.orta),
         border: Border.all(color: eg.border, width: 1),
       ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Padding(
-            padding: const EdgeInsets.all(EgBosluk.x4),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            project.name,
-                            style: TextStyle(
-                              fontSize: 16,
-                              fontWeight: FontWeight.w600,
-                              color: eg.text,
-                            ),
-                          ),
-                          const SizedBox(height: EgBosluk.x1),
-                          Text(
-                            '${project.clientName}${project.siteLocation.isNotEmpty ? " · ${project.siteLocation}" : ""}',
-                            style: TextStyle(color: eg.text2, fontSize: 13),
-                          ),
-                        ],
-                      ),
-                    ),
-                    PopupMenuButton<String>(
-                      icon: Icon(Icons.more_vert, color: eg.muted),
-                      onSelected: (action) {
-                        if (action == 'edit') {
-                          _showProjectFormDialog(
-                            context,
-                            s,
-                            existing: project,
-                          );
-                        } else if (action == 'delete') {
-                          _confirmDeleteProject(
-                            context,
-                            project,
-                            scans.length,
-                            s,
-                            eg,
-                          );
-                        }
-                      },
-                      itemBuilder: (_) => [
-                        PopupMenuItem(value: 'edit', child: Text(s.edit)),
-                        PopupMenuItem(
-                          value: 'delete',
-                          child: Text(
-                            s.delete,
-                            style: TextStyle(color: eg.danger),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ],
-                ),
-                if (project.notes.isNotEmpty) ...[
-                  const SizedBox(height: EgBosluk.x2),
-                  Text(
-                    project.notes,
-                    style: TextStyle(color: eg.muted, fontSize: 12.5),
-                  ),
-                ],
-                const SizedBox(height: EgBosluk.x3),
-                Row(
-                  children: [
-                    Text(
-                      volSummaryText,
-                      style: TextStyle(
-                        color: eg.accentText,
-                        fontWeight: FontWeight.w600,
-                        fontSize: 16,
-                        fontFeatures: const [FontFeature.tabularFigures()],
-                      ),
-                    ),
-                    const SizedBox(width: EgBosluk.x3),
-                    Text(
-                      weightSummaryText,
-                      style: TextStyle(
-                        color: eg.text2,
-                        fontSize: 13,
-                        fontFeatures: const [FontFeature.tabularFigures()],
-                      ),
-                    ),
-                    const Spacer(),
-                    Text(
-                      '${scans.length} tarama',
-                      style: TextStyle(color: eg.muted, fontSize: 12),
-                    ),
-                  ],
-                ),
-              ],
-            ),
-          ),
-
-          // Oluşturulmuş proje PDF'i varsa tek dokunuşla uygulama içinde aç
-          if (hasSavedPdf) ...[
-            Divider(color: eg.border, height: 1),
-            InkWell(
-              onTap: () => _openSavedProjectPdf(context, project),
-              child: Padding(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: EgBosluk.x4,
-                  vertical: EgBosluk.x3,
-                ),
-                child: Row(
-                  children: [
-                    Icon(
-                      Icons.picture_as_pdf_outlined,
-                      size: 18,
-                      color: eg.accentText,
-                    ),
-                    const SizedBox(width: EgBosluk.x2),
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            s.openProjectPdf,
-                            style: TextStyle(
-                              color: eg.accentText,
-                              fontWeight: FontWeight.w600,
-                              fontSize: 13,
-                            ),
-                          ),
-                          if (project.lastPdfGeneratedAt != null)
+      child: Material(
+        type: MaterialType.transparency,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Padding(
+              padding: const EdgeInsets.all(EgBosluk.x4),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
                             Text(
-                              DateFormat('dd.MM.yyyy HH:mm')
-                                  .format(project.lastPdfGeneratedAt!),
+                              project.name,
                               style: TextStyle(
-                                color: eg.muted,
-                                fontSize: 11.5,
-                                fontFeatures: const [
-                                  FontFeature.tabularFigures(),
-                                ],
+                                fontSize: 16,
+                                fontWeight: FontWeight.w600,
+                                color: eg.text,
                               ),
                             ),
-                        ],
-                      ),
-                    ),
-                    Icon(Icons.open_in_new, size: 16, color: eg.accentText),
-                  ],
-                ),
-              ),
-            ),
-          ],
-
-          // Proje içindeki taramalar
-          if (scans.isNotEmpty) ...[
-            Divider(color: eg.border, height: 1),
-            ...scans.map(
-              (scan) => ListTile(
-                dense: true,
-                title: Text(
-                  scan.title,
-                  style: TextStyle(color: eg.text, fontWeight: FontWeight.w500),
-                ),
-                subtitle: Text(
-                  '${scan.mode.displayNameTr} · ${DateFormat('dd.MM.yyyy HH:mm').format(scan.capturedAt)}',
-                  style: TextStyle(color: eg.muted, fontSize: 12),
-                ),
-                trailing: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Text(
-                      scan.mode.isObjectScale
-                          ? '${(scan.primaryVolumeM3 * 1000).toStringAsFixed(1)} L'
-                          : '${MaterialCatalogService.convertVolumeFromM3(scan.primaryVolumeM3, cfg.volumeUnit).toStringAsFixed(1)} ${cfg.volumeUnit.symbol}',
-                      style: TextStyle(
-                        color: eg.accentText,
-                        fontWeight: FontWeight.w600,
-                        fontSize: 13,
-                        fontFeatures: const [FontFeature.tabularFigures()],
-                      ),
-                    ),
-                    IconButton(
-                      icon: Icon(
-                        Icons.delete_outline,
-                        size: 18,
-                        color: eg.muted,
-                      ),
-                      onPressed: () => store.deleteScan(scan.id),
-                    ),
-                  ],
-                ),
-                onTap: scan.result == null
-                    ? null
-                    : () {
-                        Navigator.of(context).push(
-                          MaterialPageRoute(
-                            builder: (_) => ScanResultScreen(
-                              record: scan,
-                              store: store,
+                            const SizedBox(height: EgBosluk.x1),
+                            Text(
+                              '${project.clientName}${project.siteLocation.isNotEmpty ? " · ${project.siteLocation}" : ""}',
+                              style: TextStyle(color: eg.text2, fontSize: 13),
                             ),
-                          ),
-                        );
-                      },
-              ),
-            ),
-          ],
-
-          Divider(color: eg.border, height: 1),
-          Padding(
-            padding: const EdgeInsets.all(EgBosluk.x3),
-            child: Row(
-              children: [
-                Expanded(
-                  child: OutlinedButton.icon(
-                    onPressed: scans.isEmpty
-                        ? null
-                        : () => _exportAndShareCsv(context, project, scans),
-                    icon: const Icon(Icons.table_chart_outlined, size: 16),
-                    label: Text(s.exportCsv),
-                  ),
-                ),
-                const SizedBox(width: EgBosluk.x2),
-                Expanded(
-                  child: ElevatedButton.icon(
-                    onPressed: scans.isEmpty
-                        ? null
-                        : () => _generateAndOpenProjectPdf(
+                          ],
+                        ),
+                      ),
+                      PopupMenuButton<String>(
+                        icon: Icon(Icons.more_vert, color: eg.muted),
+                        onSelected: (action) {
+                          if (action == 'edit') {
+                            _showProjectFormDialog(
+                              context,
+                              s,
+                              existing: project,
+                            );
+                          } else if (action == 'delete') {
+                            _confirmDeleteProject(
                               context,
                               project,
-                              scans,
+                              scans.length,
+                              s,
+                              eg,
+                            );
+                          }
+                        },
+                        itemBuilder: (_) => [
+                          PopupMenuItem(value: 'edit', child: Text(s.edit)),
+                          PopupMenuItem(
+                            value: 'delete',
+                            child: Text(
+                              s.delete,
+                              style: TextStyle(color: eg.danger),
                             ),
-                    icon: const Icon(Icons.picture_as_pdf_outlined, size: 16),
-                    label: Text(s.exportProjectPdf),
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
+                  if (project.notes.isNotEmpty) ...[
+                    const SizedBox(height: EgBosluk.x2),
+                    Text(
+                      project.notes,
+                      style: TextStyle(color: eg.muted, fontSize: 12.5),
+                    ),
+                  ],
+                  const SizedBox(height: EgBosluk.x3),
+                  Row(
+                    children: [
+                      Text(
+                        volSummaryText,
+                        style: TextStyle(
+                          color: eg.accentText,
+                          fontWeight: FontWeight.w600,
+                          fontSize: 16,
+                          fontFeatures: const [FontFeature.tabularFigures()],
+                        ),
+                      ),
+                      const SizedBox(width: EgBosluk.x3),
+                      Text(
+                        weightSummaryText,
+                        style: TextStyle(
+                          color: eg.text2,
+                          fontSize: 13,
+                          fontFeatures: const [FontFeature.tabularFigures()],
+                        ),
+                      ),
+                      const Spacer(),
+                      Text(
+                        '${scans.length} tarama',
+                        style: TextStyle(color: eg.muted, fontSize: 12),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+  
+            // Oluşturulmuş proje PDF'i varsa tek dokunuşla uygulama içinde aç
+            if (hasSavedPdf) ...[
+              Divider(color: eg.border, height: 1),
+              InkWell(
+                onTap: () => _openSavedProjectPdf(context, project),
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: EgBosluk.x4,
+                    vertical: EgBosluk.x3,
+                  ),
+                  child: Row(
+                    children: [
+                      Icon(
+                        Icons.picture_as_pdf_outlined,
+                        size: 18,
+                        color: eg.accentText,
+                      ),
+                      const SizedBox(width: EgBosluk.x2),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              s.openProjectPdf,
+                              style: TextStyle(
+                                color: eg.accentText,
+                                fontWeight: FontWeight.w600,
+                                fontSize: 13,
+                              ),
+                            ),
+                            if (project.lastPdfGeneratedAt != null)
+                              Text(
+                                DateFormat('dd.MM.yyyy HH:mm')
+                                    .format(project.lastPdfGeneratedAt!),
+                                style: TextStyle(
+                                  color: eg.muted,
+                                  fontSize: 11.5,
+                                  fontFeatures: const [
+                                    FontFeature.tabularFigures(),
+                                  ],
+                                ),
+                              ),
+                          ],
+                        ),
+                      ),
+                      Icon(Icons.open_in_new, size: 16, color: eg.accentText),
+                    ],
                   ),
                 ),
-              ],
+              ),
+            ],
+  
+            // Proje içindeki taramalar
+            if (scans.isNotEmpty) ...[
+              Divider(color: eg.border, height: 1),
+              ...scans.map(
+                (scan) => ListTile(
+                  dense: true,
+                  title: Text(
+                    scan.title,
+                    style: TextStyle(color: eg.text, fontWeight: FontWeight.w500),
+                  ),
+                  subtitle: Text(
+                    '${scan.mode.displayNameTr} · ${DateFormat('dd.MM.yyyy HH:mm').format(scan.capturedAt)}',
+                    style: TextStyle(color: eg.muted, fontSize: 12),
+                  ),
+                  trailing: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text(
+                        scan.mode.isObjectScale
+                            ? '${(scan.primaryVolumeM3 * 1000).toStringAsFixed(1)} L'
+                            : '${MaterialCatalogService.convertVolumeFromM3(scan.primaryVolumeM3, cfg.volumeUnit).toStringAsFixed(1)} ${cfg.volumeUnit.symbol}',
+                        style: TextStyle(
+                          color: eg.accentText,
+                          fontWeight: FontWeight.w600,
+                          fontSize: 13,
+                          fontFeatures: const [FontFeature.tabularFigures()],
+                        ),
+                      ),
+                      IconButton(
+                        icon: Icon(
+                          Icons.delete_outline,
+                          size: 18,
+                          color: eg.muted,
+                        ),
+                        onPressed: () => store.deleteScan(scan.id),
+                      ),
+                    ],
+                  ),
+                  onTap: scan.result == null
+                      ? null
+                      : () {
+                          Navigator.of(context).push(
+                            MaterialPageRoute(
+                              builder: (_) => ScanResultScreen(
+                                record: scan,
+                                store: store,
+                              ),
+                            ),
+                          );
+                        },
+                ),
+              ),
+            ],
+  
+            Divider(color: eg.border, height: 1),
+            Padding(
+              padding: const EdgeInsets.all(EgBosluk.x3),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: OutlinedButton.icon(
+                      onPressed: scans.isEmpty
+                          ? null
+                          : () => _exportAndShareCsv(context, project, scans),
+                      icon: const Icon(Icons.table_chart_outlined, size: 16),
+                      label: Text(s.exportCsv),
+                    ),
+                  ),
+                  const SizedBox(width: EgBosluk.x2),
+                  Expanded(
+                    child: ElevatedButton.icon(
+                      onPressed: scans.isEmpty
+                          ? null
+                          : () => _generateAndOpenProjectPdf(
+                                context,
+                                project,
+                                scans,
+                              ),
+                      icon: const Icon(Icons.picture_as_pdf_outlined, size: 16),
+                      label: Text(s.exportProjectPdf),
+                    ),
+                  ),
+                ],
+              ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

@@ -38,6 +38,12 @@
 - [x] **Mobil Tasarım Sertleştirmesi (`mobile-design`):** Tüm dokunma hedefleri ≥44dp, `HapticFeedback`, `Semantics`, 320px dar ekran taşma düzeltmesi, tam TR/EN yerelleştirme ve `23/23` test doğrulaması tamamlandı (`APK: 55.65 MB`).
 - [x] **Kapsamlı Hata Denetimi & Çalışma Zamanı Sertleştirmesi (v1.6.1+12):** Kamera yaşam döngüsü kurtarma, "Tahmin Yapmama" koruması açıklarının kapatılması, yavaş yörünge alt-piksel hareket birikimi, `AppStore` atomik/yarış-güvenli kalıcılık, `CoverageMinimapPainter`/`InspectorScreen` `RangeError` korumaları, 5 diyalog `TextEditingController` yaşam döngüsü düzeltmesi, `MultiPage` proje PDF ve `24/24` test doğrulaması tamamlandı (`APK: 55.76 MB`).
 
-## Sıradaki Mühendislik Adımları (v1.6.1+)
+## Tamamlananlar (v1.6.2)
+- [x] **Flutter 3.50 Geçişi (v1.6.2+13):** Android derleme araçları yükseltildi, `ListTile` dokunma efekti hatası düzeltildi (`24/24` test, `APK: 58.13 MB`).
+
+## Sıradaki Mühendislik Adımları (v1.6.2+)
+- [ ] **Kalıcı Release İmza Anahtarı:** APK'lar debug anahtarıyla imzalanıyor; farklı bilgisayarlarda derlenen sürümler birbirinin üzerine kurulamıyor.
+- [ ] **Flutter 3.50 Bilgi Notları:** Kullanımdan kalkan API kullanımlarını (21 not) gidermek; `build_app.ps1` bu notlar yüzünden `-SkipTests` olmadan duruyor.
+- [ ] **Eklenti Güncellemeleri:** `camera_android_camerax`, `package_info_plus`, `share_plus`, `shared_preferences_android`, `wakelock_plus` için Built-in Kotlin destekli sürümlere geçmek.
 - [ ] **Gerçek Donanım Derinlik Sensörü Entegrasyonu (İsteğe Bağlı):** İleride fiziksel LiDAR / ARCore Depth cihaz testleriyle donanım derinlik tamponlarının canlı kamera akışına entegre edilmesi.
 - [ ] **SQLite Kalıcılık Geçişi (Büyük Nokta Bulutları):** Çok yüksek nokta sayılı (>100k nokta) taramalar için JSON yerine ikili/SQLite depolama optimizasyonu.

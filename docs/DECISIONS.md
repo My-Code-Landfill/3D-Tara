@@ -49,3 +49,8 @@
 - **Durum:** Kabul Edildi (2026-12-17)
 - **Bağlam:** Geliştirme kalitesini standartlaştırmak için seçilen 14 GitHub beceri deposunun yalnızca bu çalışma alanına kurulması ve kod tabanının bu beceriler (`ponytail-audit`, `code-simplifier`, `simplify-codebase`, `mobile-design`, `test-value`) ışığında sadeleştirilip sertleştirilmesi istendi.
 - **Karar:** 44 adet tekilleştirilmiş `SKILL.md` yalnızca `.agents/skills/` altına yerleştirildi (harici proxy/bağımlılık kurulmadı). Tek implementasyonlu `local_database.dart` ve ölü model/çeviri sembolleri silindi, yinelenen kamera/optik akış kodu `CameraFrameDecoder` ve `Live3DReconstructionEngine.extractZeroMeanBands` içinde birleştirildi, dokunma hedefleri ≥44dp + `HapticFeedback` + `Semantics` + tam TR/EN yerelleştirme + 320px dar ekran koruması uygulandı.
+
+## ADR-011: Flutter 3.50 ve Gradle 9 Derleme Hattına Geçiş
+- **Durum:** Uygulandı (2026-12-31)
+- **Bağlam:** Derleme bilgisayarında Flutter `3.50.3` ve JDK `25` kurulu. Bu Flutter sürümü Gradle `8.3` / AGP `8.1.0` / Kotlin `2.1.20` ile derlemeyi reddediyor.
+- **Karar:** Flutter `3.50.3` şablonundaki sürümlere geçildi: Gradle `9.5.0`, AGP `9.3.1`, Kotlin `2.4.20`, Java `17`. Flutter `3.27.1` ile derleme artık desteklenmez.

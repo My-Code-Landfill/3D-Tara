@@ -325,18 +325,21 @@ class _ScanResultScreenState extends State<ScanResultScreen> {
               borderRadius: BorderRadius.circular(EgYaricap.orta),
               border: Border.all(color: eg.border),
             ),
-            child: ListTile(
-              leading: Icon(Icons.layers_outlined, color: eg.accentText),
-              title: Text(
-                s.isTr ? _record.material.nameTr : _record.material.nameEn,
-                style: TextStyle(fontWeight: FontWeight.w600, color: eg.text),
+            child: Material(
+              type: MaterialType.transparency,
+              child: ListTile(
+                leading: Icon(Icons.layers_outlined, color: eg.accentText),
+                title: Text(
+                  s.isTr ? _record.material.nameTr : _record.material.nameEn,
+                  style: TextStyle(fontWeight: FontWeight.w600, color: eg.text),
+                ),
+                subtitle: Text(
+                  '${_record.material.category.displayNameTr} · ${_record.material.densityTonPerM3.toStringAsFixed(2)} t/m³',
+                  style: TextStyle(color: eg.text2, fontSize: 12.5),
+                ),
+                trailing: Icon(Icons.swap_horiz, color: eg.muted),
+                onTap: _showMaterialPicker,
               ),
-              subtitle: Text(
-                '${_record.material.category.displayNameTr} · ${_record.material.densityTonPerM3.toStringAsFixed(2)} t/m³',
-                style: TextStyle(color: eg.text2, fontSize: 12.5),
-              ),
-              trailing: Icon(Icons.swap_horiz, color: eg.muted),
-              onTap: _showMaterialPicker,
             ),
           ),
           const SizedBox(height: EgBosluk.x3),

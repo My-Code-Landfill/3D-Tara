@@ -10,12 +10,13 @@
 | Alan | Değer |
 |---|---|
 | **Uygulama Adı** | `3DTARA` |
-| **Güncel Versiyon** | `v1.6.1+12` |
-| **Son Güncelleme Tarihi** | `2026-12-17` |
-| **Son Derlenen App Dosyası** | `releases/3DTARA-v1.6.1+12-release.apk` (`55.76 MB`, SHA256: `81DE1C2578B4A5FE38E62CFCFF82B4B8E996DEE52E594F6ABBB5A52FCE4954AA`) |
+| **Güncel Versiyon** | `v1.6.2+13` |
+| **Son Güncelleme Tarihi** | `2026-12-31` |
+| **Son Derlenen App Dosyası** | `releases/3DTARA-v1.6.2+13-release.apk` (`58.13 MB`, SHA256: `1CED37414CF0FA1A9F27C1CBD7CCDDDE3A5FBEC3359792E20BC64CE546189991`) |
+| **Saklanan Önceki Sürüm** | `3DTARA-v1.6.1+12-release.apk` (farklı debug anahtarıyla imzalı olduğu için `-KeepPrevious` ile korundu; bkz. Bölüm 4, madde 10) |
 | **Silinen Önceki Sürümler** | `3DTARA-v1.0.0+1-release.apk`, `3DTARA-v1.0.1+2-release.apk`, `3DTARA-v1.1.0+3-release.apk`, `3DTARA-v1.1.1+4-release.apk`, `3DTARA-v1.2.0+5-release.apk`, `3DTARA-v1.2.1+6-release.apk`, `3DTARA-v1.3.0+7-release.apk`, `3DTARA-v1.4.0+8-release.apk`, `3DTARA-v1.4.0+9-release.apk`, `3DTARA-v1.5.0+10-release.apk`, `3DTARA-v1.6.0+11-release.apk` (otomatik temizlendi) |
-| **Flutter / Dart SDK** | Flutter `3.27.1` (stable) / Dart `3.6.0` |
-| **Test Durumu** | `flutter analyze`: 0 sorun · `flutter test`: 24/24 geçti (19 matematik/nesne algılama/canlı 3B/regresyon/ihracat/PDF testi + 5 widget/stüdyo/önizleme/dar-ekran/kuyruk/tema testi) |
+| **Flutter / Dart SDK** | Flutter `3.50.3` (stable) / Dart `3.14.3` |
+| **Test Durumu** | `flutter analyze`: 0 hata, 0 uyarı, 21 bilgi notu (kullanımdan kalkan API) · `flutter test`: 24/24 geçti (19 matematik/nesne algılama/canlı 3B/regresyon/ihracat/PDF testi + 5 widget/stüdyo/önizleme/dar-ekran/kuyruk/tema testi) |
 
 ---
 
@@ -74,7 +75,7 @@
    - `StreamBuilder` içinde `addPostFrameCallback` ile `Navigator.of(dialogCtx).pop()` çağrılması, hemen ardından `Navigator.of(context).push(ScanResultScreen)` ile yarışınca `ScanResultScreen`'i kapatıp `ProcessingModal`'ı ekranda kilitli bırakabiliyordu.
    - **Çözüm:** Dialog kapanışı tamamen `_runProcessingAndOpenResult` içindeki `try/finally` bloğuna alındı; `ProcessingModal` kuyruktan başlatıldığında (`isFromQueue: true`) `Kuyrukta bırak ve çık` + üst kapatma düğmesi + geri tuşu (`PopScope`) ile her zaman güvenle çıkılabilir hale getirildi.
 3. **Windows Geliştirme & Android Derleme Ortamı:**
-   - Flutter SDK: `C:\Users\ersin\flutter\bin` (`3.27.1`), Android SDK: `API 35`, Kotlin Gradle Plugin: `2.1.20`.
+   - Flutter `3.50.3`, Android SDK `API 36`, Gradle `9.5.0`, Android Gradle Plugin `9.3.1`, Kotlin Gradle Plugin `2.4.20`, JDK: Android Studio `jbr` (`25`). (v1.6.1+12 ve öncesi: Flutter `3.27.1`, Gradle `8.3`, AGP `8.1.0`, Kotlin `2.1.20`.)
    - Türkçe dizin adları (`Yeni klasör\Masaüstü`) için `android/gradle.properties` (`android.overridePathCheck=true`) ve `scripts/build_app.ps1` geçici ASCII NTFS junction (`%TEMP%\tara3d_ascii_build`) otomasyonu kullanılır.
    - Gereksiz bağımlılıklar (`drift`, `sqlite3_flutter_libs`) ve kullanılmayan dosyalar (`app_theme.dart`, eski `ic_launcher.xml`, `.idea/`, `tara3d.iml`, eski `.apk` sürümleri) temizlenerek APK boyutu 57.98 MB'den 55.74 MB'ye düşürüldü.
 4. **Widget Testlerinde `SharedPreferences` & Disk Yükleme:**
@@ -97,3 +98,8 @@
    - 14 GitHub deposundan 44 adet tekilleştirilmiş `SKILL.md` yalnızca `.agents/skills/` altına kuruldu.
    - `ponytail-audit` / `code-simplifier` ile tek implementasyonlu `local_database.dart`, ölü `StockpileDeltaComparison` / `glbModelPath` / `usdzModelPath` ve yinelenen kamera YUV/BGRA çözme mantığı (`CameraFrameDecoder`) ile `extractZeroMeanBands` tekilleştirildi.
    - `mobile-design` ve 320px dar ekran testi sonucunda `ScanResultScreen._badge` satırında `Ahem` / dar cihaz taşması yakalanıp `Expanded(Wrap)` + `Flexible(Text)` ile giderildi; `AppStore(persistToDisk: false)` seçeneğiyle widget testlerinde `path_provider` platform kanalı askıda kalması önlendi.
+10. **v1.6.2+13 Flutter 3.50 Geçişi:**
+   - Flutter `3.50.3` en az Gradle `9.3.1`, AGP `9.1.1`, Kotlin `2.4.10` ve JDK `17` ister; eski Gradle `8.3` ise JDK `25` ile çalışmaz. `flutter doctor` JDK bulamazsa derlemeden önce `JAVA_HOME` Android Studio `jbr` klasörüne ayarlanmalıdır.
+   - Yeni Flutter, arka planı boyalı `Container` içindeki `ListTile` için hata verir. Çözüm: araya `Material(type: MaterialType.transparency)` koymak.
+   - `flutter analyze` bilgi notlarında da `1` koduyla çıktığından `build_app.ps1` testlerden önce durur. Bu sürümde testler ve `flutter analyze --no-fatal-infos` ayrıca çalıştırıldı, betik `-SkipTests` ile kullanıldı.
+   - Release APK'lar her bilgisayarın kendi debug anahtarıyla imzalanıyor. `v1.6.1+12` ile `v1.6.2+13` imzaları farklıdır; yeni APK eskisinin üzerine güncelleme olarak kurulamaz. Eski uygulamayı kaldırmak yerel verileri siler.
