@@ -1,0 +1,35 @@
+name: tara3d
+description: 3DTARA — Mobil 3D Yığın ve Kazı Hacim Ölçüm Uygulaması (Tamamen Cihaz Üzerinde / Offline)
+publish_to: 'none'
+version: 1.6.1+12
+
+environment:
+  sdk: '>=3.3.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  intl: ^0.19.0
+  pdf: ^3.11.1
+  printing: ^5.13.3
+  csv: ^6.0.0
+  share_plus: ^10.0.2
+  wakelock_plus: ^1.2.8
+  path_provider: ^2.1.4
+  path: ^1.9.0
+  camera: ^0.11.0+2
+  permission_handler: ^11.3.1
+  shared_preferences: ^2.3.3
+  url_launcher: ^6.3.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/images/app_icon.png
+    - assets/fonts/Roboto-Regular.ttf
+    - assets/fonts/Roboto-Bold.ttf
